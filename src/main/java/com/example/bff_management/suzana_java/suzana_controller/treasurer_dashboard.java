@@ -1,14 +1,23 @@
 package com.example.bff_management.suzana_java.suzana_controller;
 
+import com.example.bff_management.HelloApplication;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Label;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class treasurer_dashboard
 {
 
     @javafx.fxml.FXML
     private BorderPane boarderPane;
+    @javafx.fxml.FXML
+    private Pane scenePane;
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -30,7 +39,7 @@ public class treasurer_dashboard
     public void viewFinancialSummary(ActionEvent actionEvent) {
     }
 
-    @javafx.fxml.FXML
+    @Deprecated
     public void approveTeamRegistrationBTN(ActionEvent actionEvent) {
     }
 
@@ -40,5 +49,24 @@ public class treasurer_dashboard
 
     @javafx.fxml.FXML
     public void viewTournamentRequest(ActionEvent actionEvent) {
+    }
+
+    @javafx.fxml.FXML
+    public void logoutBTN(ActionEvent actionEvent) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.
+                getResource("/com/example/bff_management/loginView.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Stage stage= (Stage)((Node)(actionEvent.getSource())).getScene().getWindow();
+        stage.setTitle("Treasurer");
+        stage.setScene(scene);
+        stage.show();
+
+
+    }
+
+    @javafx.fxml.FXML
+    public void createBudgetForRegisteredTournament(ActionEvent actionEvent)  throws IOException{
+
+
     }
 }

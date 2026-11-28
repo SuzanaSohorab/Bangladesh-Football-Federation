@@ -1,8 +1,14 @@
 package com.example.bff_management.suzana_java.suzana_controller;
 
-import com.example.bff_management.User;
+import com.example.bff_management.HelloApplication;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class president_dashboard
 {
@@ -36,4 +42,20 @@ public class president_dashboard
     @javafx.fxml.FXML
     public void viewTournamentRequest(ActionEvent actionEvent) {
     }
+
+    @javafx.fxml.FXML
+    public void logoutBTN(ActionEvent actionEvent) throws IOException {
+
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.
+                getResource("/com/example/bff_management/loginView.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        Stage stage= (Stage)((Node)(actionEvent.getSource())).getScene().getWindow();
+        stage.setTitle("Treasurer");
+        stage.setScene(scene);
+        stage.show();
+
+
+    }
+
+
 }

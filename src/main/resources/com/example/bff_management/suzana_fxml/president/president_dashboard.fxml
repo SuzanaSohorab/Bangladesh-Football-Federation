@@ -18,6 +18,7 @@
                   <Button mnemonicParsing="false" onAction="#viewFinancialSummary" prefHeight="66.0" prefWidth="165.0" text="View Financial Summary" />
                   <Button mnemonicParsing="false" onAction="#viewTournamentRequest" prefHeight="66.0" prefWidth="166.0" text="View Tournament Request" />
                   <Button mnemonicParsing="false" onAction="#approveTournamentBTN" prefHeight="66.0" prefWidth="161.0" text="Approve Tournamnet" />
+                  <Button mnemonicParsing="false" onAction="#logoutBTN" prefHeight="66.0" prefWidth="161.0" text="Log Out" />
                </children>
             </VBox>
          </left>
