@@ -8,10 +8,9 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="430.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Aman.RefGoal1Controller">
+<AnchorPane prefHeight="430.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bff_management.Aman.RefGoal1Controller">
     <children>
         <Label layoutX="25.0" layoutY="20.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Referee Goal 1: Assigned Matches" />
-        <Button layoutX="545.0" layoutY="18.0" mnemonicParsing="false" onAction="#onBackClick" text="Back" />
         <Label layoutX="25.0" layoutY="65.0" text="Date:" />
         <DatePicker fx:id="filterDatePicker" layoutX="65.0" layoutY="61.0" prefWidth="150.0" />
         <Label layoutX="230.0" layoutY="65.0" text="Competition:" />

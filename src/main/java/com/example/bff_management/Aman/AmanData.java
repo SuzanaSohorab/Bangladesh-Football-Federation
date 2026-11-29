@@ -1,11 +1,11 @@
-package Aman;
+package com.example.bff_management.Aman;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class AmanData {
     public static GeneralSecretary currentGs = new GeneralSecretary("GS-1", "Aman", "aman@bff.org");
-    public static Referee currentReferee = new Referee("REF-1", "Aman Referee", "FIFA");
+    public static Referee currentReferee = new Referee("REF-1", "com.example.bff_management.Aman Referee", "FIFA");
 
     public static ArrayList<Team> teamList = new ArrayList<>();
     public static ArrayList<Notice> noticeList = new ArrayList<>();

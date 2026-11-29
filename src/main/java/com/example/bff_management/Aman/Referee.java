@@ -1,4 +1,4 @@
-package Aman;
+package com.example.bff_management.Aman;
 
 public class Referee {
     private String refereeId;

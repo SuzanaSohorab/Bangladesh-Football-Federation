@@ -1,4 +1,4 @@
-package Aman;
+package com.example.bff_management.Aman;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

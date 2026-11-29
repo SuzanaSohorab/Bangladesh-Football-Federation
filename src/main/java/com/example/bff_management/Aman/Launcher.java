@@ -1,4 +1,4 @@
-package Aman;
+package com.example.bff_management.Aman;
 
 import com.example.bff_management.HelloApplication;
 import javafx.application.Application;

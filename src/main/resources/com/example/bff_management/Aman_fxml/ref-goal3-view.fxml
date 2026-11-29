@@ -7,10 +7,9 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="430.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Aman.RefGoal3Controller">
+<AnchorPane prefHeight="430.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bff_management.Aman.RefGoal3Controller">
     <children>
         <Label layoutX="25.0" layoutY="20.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Referee Goal 3: Complete Match &amp; Remark" />
-        <Button layoutX="545.0" layoutY="18.0" mnemonicParsing="false" onAction="#onBackClick" text="Back" />
         <Label layoutX="25.0" layoutY="65.0" text="Remark:" />
         <TextField fx:id="remarkField" layoutX="85.0" layoutY="61.0" prefWidth="420.0" />
         <Button layoutX="520.0" layoutY="61.0" mnemonicParsing="false" onAction="#onCompleteClick" text="Complete" />

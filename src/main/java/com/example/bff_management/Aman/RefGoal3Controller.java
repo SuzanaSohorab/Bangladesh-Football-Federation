@@ -1,23 +1,18 @@
-package Aman;
+package com.example.bff_management.Aman;
 
-import com.example.bff_management.HelloApplication;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.io.IOException;
 import java.util.ArrayList;
 
-public class RefGoal2Controller {
+public class RefGoal3Controller {
 
-    @FXML private ComboBox<String> teamSideBox;
-    @FXML private TextField playerField;
-    @FXML private TextField minuteField;
+    @FXML private TextField remarkField;
     @FXML private Label messageLabel;
 
     @FXML private TableView<Match> matchTable;
@@ -25,55 +20,38 @@ public class RefGoal2Controller {
     @FXML private TableColumn<Match, String> homeCol;
     @FXML private TableColumn<Match, String> awayCol;
     @FXML private TableColumn<Match, String> scoreCol;
+    @FXML private TableColumn<Match, String> statusCol;
 
     @FXML
     public void initialize() {
-        teamSideBox.setItems(FXCollections.observableArrayList("Home", "Away"));
-        teamSideBox.setValue("Home");
-
         idCol.setCellValueFactory(new PropertyValueFactory<>("matchId"));
         homeCol.setCellValueFactory(new PropertyValueFactory<>("homeTeam"));
         awayCol.setCellValueFactory(new PropertyValueFactory<>("awayTeam"));
         scoreCol.setCellValueFactory(new PropertyValueFactory<>("scoreText"));
-
+        statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
         loadMyMatches();
     }
 
     @FXML
-    public void onSaveGoalClick() {
+    public void onCompleteClick() {
         Match selected = matchTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             messageLabel.setText("Select a match first.");
             return;
         }
 
-        String player = playerField.getText().trim();
-        if (player.equals("")) {
-            player = "Player";
+        String remark = remarkField.getText().trim();
+        if (remark.equals("")) {
+            remark = "Completed normally.";
         }
 
-        int minute = 0;
-        try {
-            minute = Integer.parseInt(minuteField.getText().trim());
-        } catch (NumberFormatException e) {
-            messageLabel.setText("Enter valid minute.");
-            return;
-        }
-
-        if ("Home".equals(teamSideBox.getValue())) {
-            selected.setHomeScore(selected.getHomeScore() + 1);
-            selected.getEvents().add(minute + "' Goal - " + player + " (" + selected.getHomeTeam() + ")");
-        } else {
-            selected.setAwayScore(selected.getAwayScore() + 1);
-            selected.getEvents().add(minute + "' Goal - " + player + " (" + selected.getAwayTeam() + ")");
-        }
+        selected.setStatus("Completed");
+        selected.getEvents().add("Remark: " + remark);
 
         matchTable.refresh();
-        playerField.setText("");
-        minuteField.setText("");
-        messageLabel.setText("Goal saved.");
+        remarkField.setText("");
+        messageLabel.setText("Match completed.");
     }
-
 
 
     private void loadMyMatches() {
