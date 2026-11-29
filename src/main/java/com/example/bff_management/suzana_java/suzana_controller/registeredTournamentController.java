@@ -1,3 +1,4 @@
+
 package com.example.bff_management.suzana_java.suzana_controller;
 
 import com.example.bff_management.AppendableObjectOutputStream;
@@ -13,118 +14,141 @@ public class registeredTournamentController
 {
     @javafx.fxml.FXML
     private TableColumn <RegisteredTournament,String>teamTC;
+
     @javafx.fxml.FXML
     private TableColumn <RegisteredTournament,String> venueTC;
+
     @javafx.fxml.FXML
     private TextField tournamentIdTF;
+
     @javafx.fxml.FXML
     private TableView <RegisteredTournament>tournamentTable;
+
     @javafx.fxml.FXML
-    private TableColumn<RegisteredTournament,String> budgetStatusTC;
-    @javafx.fxml.FXML
-    private TableColumn <RegisteredTournament,Integer> budgetTC;
-    @javafx.fxml.FXML
-    private TextField giveBudgetTF;
+    private TableColumn<RegisteredTournament,String> statusTC;
+
 
     ArrayList<RegisteredTournament> registeredTournamentArrayList;
+
     @javafx.fxml.FXML
     private TableColumn<RegisteredTournament,String> tournamentIdTC;
+
     @javafx.fxml.FXML
-    private ComboBox<String> budgetStatusComboBox;
+    private ComboBox<String> statusComboBoxItems;
+
     @javafx.fxml.FXML
-    private ComboBox<String>  enterVenueComboBox;
+    private ComboBox<String> enterVenueComboBox;
+
     @javafx.fxml.FXML
-    private ComboBox<String>  enterTeamComboBox;
+    private ComboBox<String> enterTeamComboBox;
+
     @javafx.fxml.FXML
     private Label messageLable;
 
+
     @javafx.fxml.FXML
     public void initialize() {
-        registeredTournamentArrayList =new ArrayList<RegisteredTournament>();
+
+        registeredTournamentArrayList = new ArrayList<RegisteredTournament>();
+
         enterTeamComboBox.getItems().addAll("Real Madrid","Barcelona","Argentina","Brazil");
-        budgetStatusComboBox.getItems().addAll("Has Budget","Dont Have Budget");
-        enterVenueComboBox.getItems().addAll("A","B","c");
+        statusComboBoxItems.getItems().addAll("Pending","Approved");
+        enterVenueComboBox.getItems().addAll("A","B","C");
+
         tournamentIdTC.setCellValueFactory(new PropertyValueFactory<RegisteredTournament,String>("tournamentID"));
-        budgetStatusTC.setCellValueFactory(new PropertyValueFactory<RegisteredTournament,String>("budgetStatus"));
+        statusTC.setCellValueFactory(new PropertyValueFactory<RegisteredTournament,String>("status"));
         venueTC.setCellValueFactory(new PropertyValueFactory<RegisteredTournament,String>("venue"));
         teamTC.setCellValueFactory(new PropertyValueFactory<RegisteredTournament,String>("teamName"));
-        budgetTC.setCellValueFactory(new PropertyValueFactory<RegisteredTournament,Integer>("budget"));
-
-
 
     }
+
 
     @javafx.fxml.FXML
     public void addTournamentBTN(ActionEvent actionEvent) {
 
-        RegisteredTournament registeredTournament= new RegisteredTournament(
+        RegisteredTournament registeredTournament = new RegisteredTournament(
                 tournamentIdTF.getText(),
                 enterTeamComboBox.getValue(),
                 enterVenueComboBox.getValue(),
-                budgetStatusComboBox.getValue(),
-                Integer.parseInt(giveBudgetTF.getText())
-
-
+                statusComboBoxItems.getValue()
         );
-        //registeredTournamentArrayList.add(registeredTournament);
 
-        //tournamentTable.getItems().addAll(registeredTournamentArrayList);
-        //System.out.println(registeredTournament);
-       try{
-           File registeredTournamentFile;
-           FileOutputStream fos;
-           ObjectOutputStream oos;
-           registeredTournamentFile = new File("RegisteredTournament.bin");
-           if(registeredTournamentFile.exists()){
-               fos =new FileOutputStream(registeredTournamentFile,true);
-               oos=new AppendableObjectOutputStream(fos);
 
-           }else{
-               fos =new FileOutputStream(registeredTournamentFile);
-               oos=new ObjectOutputStream(fos);
-           }
-           oos.writeObject(registeredTournament);
-           oos.close();
-           messageLable.setText("create successfully");
+        registeredTournamentArrayList.add(registeredTournament);
 
-       } catch (Exception e) {
-          e.printStackTrace();
-       }
+        try {
+
+            File registeredTournamentFile;
+            FileOutputStream fos;
+            ObjectOutputStream oos;
+
+            registeredTournamentFile = new File("RegisteredTournament.bin");
+
+            if(registeredTournamentFile.exists()) {
+
+                fos = new FileOutputStream(registeredTournamentFile,true);
+                oos = new AppendableObjectOutputStream(fos);
+
+            } else {
+
+                fos = new FileOutputStream(registeredTournamentFile);
+                oos = new ObjectOutputStream(fos);
+            }
+
+            oos.writeObject(registeredTournament);
+
+            oos.close();
+
+            messageLable.setText("create successfully");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
     }
 
 
     @javafx.fxml.FXML
     public void showTournamentListBTN(ActionEvent actionEvent) {
+
         tournamentTable.getItems().clear();
-       try{
-           File registeredTournamentFile;
-           FileInputStream fis;
-           ObjectInputStream ois;
 
 
-           registeredTournamentFile  = new File("RegisteredTournament.bin");
+        registeredTournamentArrayList.clear();
 
-            fis=new FileInputStream(registeredTournamentFile);
-            ois= new ObjectInputStream(fis);
+        try {
 
-           while(true){
-               try{
-                   RegisteredTournament rt= (RegisteredTournament)ois.readObject();
-                   tournamentTable.getItems().add(rt);
+            File registeredTournamentFile;
+            FileInputStream fis;
+            ObjectInputStream ois;
 
-               } catch (EOFException eof) {
+            registeredTournamentFile = new File("RegisteredTournament.bin");
 
-                   break;
-               }
-           }
+            fis = new FileInputStream(registeredTournamentFile);
+            ois = new ObjectInputStream(fis);
 
-       }catch (Exception e){
-           //
-       }
-//
+            while(true) {
+
+                try {
+
+                    RegisteredTournament rt = (RegisteredTournament) ois.readObject();
 
 
+                    registeredTournamentArrayList.add(rt);
+
+                    tournamentTable.getItems().add(rt);
+
+                } catch (EOFException eof) {
+
+                    break;
+                }
+            }
+
+            ois.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
     }
 }

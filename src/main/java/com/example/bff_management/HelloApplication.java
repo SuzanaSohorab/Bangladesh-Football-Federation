@@ -14,7 +14,7 @@ public class HelloApplication extends Application {
 
         FXMLLoader fxmlLoader = new FXMLLoader(
                 HelloApplication.class.getResource(
-                        "/com/example/bff_management/suzana_fxml/treasurer/registeredTournament.fxml"
+                        "/com/example/bff_management/loginView.fxml"
                 )
         );
 

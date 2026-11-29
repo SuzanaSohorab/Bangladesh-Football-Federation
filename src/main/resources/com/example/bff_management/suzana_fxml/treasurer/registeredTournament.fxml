@@ -12,18 +12,16 @@
    <children>
       <TextField fx:id="tournamentIdTF" layoutX="14.0" layoutY="20.0" promptText="Enter Tournamnet Id" />
       <ComboBox fx:id="enterTeamComboBox" layoutX="14.0" layoutY="63.0" prefWidth="150.0" promptText="Enter Team" />
-      <TableView fx:id="tournamentTable" layoutX="14.0" layoutY="167.0" prefHeight="200.0" prefWidth="742.0">
+      <TableView fx:id="tournamentTable" layoutX="14.0" layoutY="167.0" prefHeight="200.0" prefWidth="606.0">
         <columns>
           <TableColumn fx:id="tournamentIdTC" maxWidth="1319.9996948242188" minWidth="30.0" prefWidth="131.99996948242188" text="Tournamnet ID" />
           <TableColumn fx:id="teamTC" maxWidth="1560.0001525878906" minWidth="30.0" prefWidth="156.00001525878906" text="Teams" />
             <TableColumn fx:id="venueTC" maxWidth="1560.0001525878906" minWidth="30.0" prefWidth="156.00001525878906" text="Venue" />
-            <TableColumn fx:id="budgetTC" maxWidth="1560.0001525878906" minWidth="30.0" prefWidth="156.00001525878906" text="Budget" />
-            <TableColumn fx:id="budgetStatusTC" maxWidth="1560.0001525878906" minWidth="30.0" prefWidth="156.00001525878906" text="Budget Status" />
+            <TableColumn fx:id="statusTC" maxWidth="1560.0001525878906" minWidth="30.0" prefWidth="156.00001525878906" text="Status" />
         </columns> 
       </TableView>
       <ComboBox fx:id="enterVenueComboBox" layoutX="186.0" layoutY="63.0" prefWidth="150.0" promptText="Venue" />
-      <TextField fx:id="giveBudgetTF" layoutX="174.0" layoutY="20.0" promptText="Give Budget" />
-      <ComboBox fx:id="budgetStatusComboBox" layoutX="350.0" layoutY="63.0" prefWidth="150.0" promptText="Bugdet Status" />
+      <ComboBox fx:id="statusComboBoxItems" layoutX="350.0" layoutY="63.0" prefWidth="150.0" promptText="Tournament Status" />
       <Button layoutX="14.0" layoutY="125.0" mnemonicParsing="false" onAction="#addTournamentBTN" text="Add Tournament" />
       <Label fx:id="messageLable" layoutX="326.0" layoutY="133.0" text="message" />
       <Button layoutX="133.0" layoutY="125.0" mnemonicParsing="false" onAction="#showTournamentListBTN" text="Show In Table" />

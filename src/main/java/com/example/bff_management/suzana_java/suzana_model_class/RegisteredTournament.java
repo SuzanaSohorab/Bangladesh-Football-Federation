@@ -8,17 +8,13 @@ public class RegisteredTournament implements Serializable {
     private String tournamentID;
     private String teamName;
     private String venue;
-    private String budgetStatus;
-    private int budget;
+    private String status;
 
-    public RegisteredTournament(String tournamentID, String teamName,
-                                String venue, String budgetStatus, int budget) {
-
+    public RegisteredTournament(String tournamentID, String teamName, String venue, String status) {
         this.tournamentID = tournamentID;
         this.teamName = teamName;
         this.venue = venue;
-        this.budgetStatus = budgetStatus;
-        this.budget = budget;
+        this.status = status;
     }
 
     public String getTournamentID() {
@@ -45,20 +41,12 @@ public class RegisteredTournament implements Serializable {
         this.venue = venue;
     }
 
-    public String getBudgetStatus() {
-        return budgetStatus;
+    public String getStatus() {
+        return status;
     }
 
-    public void setBudgetStatus(String budgetStatus) {
-        this.budgetStatus = budgetStatus;
-    }
-
-    public int getBudget() {
-        return budget;
-    }
-
-    public void setBudget(int budget) {
-        this.budget = budget;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     @Override
@@ -67,8 +55,10 @@ public class RegisteredTournament implements Serializable {
                 "tournamentID='" + tournamentID + '\'' +
                 ", teamName='" + teamName + '\'' +
                 ", venue='" + venue + '\'' +
-                ", budgetStatus='" + budgetStatus + '\'' +
-                ", budget=" + budget +
+                ", status='" + status + '\'' +
                 '}';
     }
 }
+
+
+

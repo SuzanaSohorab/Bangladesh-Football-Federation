@@ -4,8 +4,10 @@ import com.example.bff_management.HelloApplication;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -14,6 +16,8 @@ public class president_dashboard
 {
     @javafx.fxml.FXML
     private BorderPane boarderPane;
+    @javafx.fxml.FXML
+    private Pane sceneSwitch;
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -40,7 +44,15 @@ public class president_dashboard
     }
 
     @javafx.fxml.FXML
-    public void viewTournamentRequest(ActionEvent actionEvent) {
+    public void viewTournamentRequest(ActionEvent actionEvent) throws IOException {
+
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.
+                getResource("/com/example/bff_management/suzana_fxml/president/tournamentRequest.fxml"));
+
+        Parent root = fxmlLoader.load();
+
+        sceneSwitch.getChildren().clear();
+        sceneSwitch.getChildren().add(root);
     }
 
     @javafx.fxml.FXML
