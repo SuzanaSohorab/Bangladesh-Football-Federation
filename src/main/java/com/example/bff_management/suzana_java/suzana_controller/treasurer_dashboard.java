@@ -4,6 +4,7 @@ import com.example.bff_management.HelloApplication;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
@@ -20,7 +21,6 @@ public class treasurer_dashboard
     private Pane scenePane;
 
 
-
     @javafx.fxml.FXML
     public void initialize() {
     }
@@ -33,21 +33,28 @@ public class treasurer_dashboard
     public void rejectTournamentBTN(ActionEvent actionEvent) {
     }
 
-    @javafx.fxml.FXML
+    @Deprecated
     public void approveTournamentBTN(ActionEvent actionEvent) {
+
     }
 
-    @javafx.fxml.FXML
+    @Deprecated
     public void viewFinancialSummary(ActionEvent actionEvent) {
     }
 
     @Deprecated
     public void approveTeamRegistrationBTN(ActionEvent actionEvent) {
+
+
     }
 
     @javafx.fxml.FXML
-    public void approveTournamentBudgetBTN(ActionEvent actionEvent) {
+    public void approveTournamentBudgetBTN(ActionEvent actionEvent) throws IOException {
+
+
     }
+
+
 
     @javafx.fxml.FXML
     public void viewTournamentRequest(ActionEvent actionEvent) {
@@ -69,6 +76,26 @@ public class treasurer_dashboard
     @javafx.fxml.FXML
     public void createBudgetForRegisteredTournament(ActionEvent actionEvent)  throws IOException{
 
+
+    }
+
+    @Deprecated
+    public void filterApprovedTournament(ActionEvent actionEvent) {
+    }
+
+    @javafx.fxml.FXML
+    public void generateFinancialReport(ActionEvent actionEvent) {
+    }
+
+    @javafx.fxml.FXML
+    public void viewApprovedTournament(ActionEvent actionEvent)throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.
+                getResource("/com/example/bff_management/suzana_fxml/president/tournamentRequest.fxml"));
+
+        Parent root = fxmlLoader.load();
+
+        scenePane.getChildren().clear();
+        scenePane.getChildren().add(root);
 
     }
 }

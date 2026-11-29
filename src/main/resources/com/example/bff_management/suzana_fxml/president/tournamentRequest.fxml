@@ -27,5 +27,6 @@
       <Button layoutX="127.0" layoutY="370.0" mnemonicParsing="false" onAction="#rejectBTN" text="Reject" />
       <Button layoutX="186.0" layoutY="370.0" mnemonicParsing="false" onAction="#loadDataFromRegisteredTournament" text="Load Data From Registered Tournament" />
       <Button layoutX="428.0" layoutY="370.0" mnemonicParsing="false" onAction="#filterPendingTournament" text="Fillter Pending Tournament" />
+      <Button layoutX="57.0" layoutY="411.0" mnemonicParsing="false" onAction="#filterApprovedTournament" text="Fillter ApprovedTournament" />
    </children>
 </AnchorPane>

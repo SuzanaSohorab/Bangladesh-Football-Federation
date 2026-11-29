@@ -166,4 +166,19 @@ public class tournamentRequest
             }
         }
     }
+
+    @javafx.fxml.FXML
+    public void filterApprovedTournament(ActionEvent actionEvent) {
+
+        tournamentTable.getItems().clear();
+
+        for (RegisteredTournament rt : registeredTournamentArrayList) {
+
+            if (rt.getStatus().equals("Approved")) {
+
+                tournamentTable.getItems().add(rt);
+
+            }
+        }
+    }
 }
