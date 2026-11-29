@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane fx:id="tournamentRequestScene" prefHeight="475.0" prefWidth="697.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bff_management.suzana_java.suzana_controller.tournamentRequest">
+   <children>
+      <TableView fx:id="tournamentTable" layoutX="51.0" layoutY="151.0" prefHeight="200.0" prefWidth="606.0">
+         <columns>
+            <TableColumn fx:id="tournamentIdTC" maxWidth="1319.9996948242188" minWidth="30.0" prefWidth="131.99996948242188" text="Tournamnet ID" />
+            <TableColumn fx:id="teamTC" maxWidth="1560.0001525878906" minWidth="30.0" prefWidth="156.00001525878906" text="Teams" />
+            <TableColumn fx:id="venueTC" maxWidth="1560.0001525878906" minWidth="30.0" prefWidth="156.00001525878906" text="Venue" />
+            <TableColumn fx:id="statusTC" maxWidth="1560.0001525878906" minWidth="30.0" prefWidth="156.00001525878906" text="Status" />
+         </columns>
+      </TableView>
+      <Label layoutX="51.0" layoutY="97.0" text="Tournamnet Request">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Button layoutX="51.0" layoutY="370.0" mnemonicParsing="false" onAction="#approveBTN" text="Approved" />
+      <Button layoutX="127.0" layoutY="370.0" mnemonicParsing="false" onAction="#rejectBTN" text="Reject" />
+      <Button layoutX="186.0" layoutY="370.0" mnemonicParsing="false" onAction="#loadDataFromRegisteredTournament" text="Load Data From Registered Tournament" />
+      <Button layoutX="428.0" layoutY="370.0" mnemonicParsing="false" onAction="#filterPendingTournament" text="Fillter Pending Tournament" />
+      <Button layoutX="57.0" layoutY="411.0" mnemonicParsing="false" onAction="#filterApprovedTournament" text="Fillter ApprovedTournament" />
+   </children>
+</AnchorPane>
