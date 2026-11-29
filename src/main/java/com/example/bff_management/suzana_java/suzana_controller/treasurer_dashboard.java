@@ -76,6 +76,15 @@ public class treasurer_dashboard
     @javafx.fxml.FXML
     public void createBudgetForRegisteredTournament(ActionEvent actionEvent)  throws IOException{
 
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.
+                getResource("/com/example/bff_management/suzana_fxml/treasurer/budgetCreate.fxml"));
+
+        Parent root = fxmlLoader.load();
+
+        scenePane.getChildren().clear();
+        scenePane.getChildren().add(root);
+
+
 
     }
 
