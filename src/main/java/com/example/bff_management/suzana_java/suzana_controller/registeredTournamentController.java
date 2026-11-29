@@ -1,5 +1,6 @@
 package com.example.bff_management.suzana_java.suzana_controller;
 
+import com.example.bff_management.AppendableObjectOutputStream;
 import com.example.bff_management.suzana_java.suzana_model_class.RegisteredTournament;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
@@ -56,10 +57,6 @@ public class registeredTournamentController
     @javafx.fxml.FXML
     public void addTournamentBTN(ActionEvent actionEvent) {
 
-        /*String registerID, String teamName,
-                String venue, String budgetStatus, int budget)*/
-
-
         RegisteredTournament registeredTournament= new RegisteredTournament(
                 tournamentIdTF.getText(),
                 enterTeamComboBox.getValue(),
@@ -74,10 +71,18 @@ public class registeredTournamentController
         //tournamentTable.getItems().addAll(registeredTournamentArrayList);
         //System.out.println(registeredTournament);
        try{
-           File registeredTournamentFile = new File("RegisteredTournament.bin");
-           FileOutputStream fos =new FileOutputStream(registeredTournamentFile);
+           File registeredTournamentFile;
+           FileOutputStream fos;
+           ObjectOutputStream oos;
+           registeredTournamentFile = new File("RegisteredTournament.bin");
+           if(registeredTournamentFile.exists()){
+               fos =new FileOutputStream(registeredTournamentFile,true);
+               oos=new AppendableObjectOutputStream(fos);
 
-           ObjectOutputStream oos=new ObjectOutputStream(fos);
+           }else{
+               fos =new FileOutputStream(registeredTournamentFile);
+               oos=new ObjectOutputStream(fos);
+           }
            oos.writeObject(registeredTournament);
            oos.close();
            messageLable.setText("create successfully");
@@ -91,44 +96,33 @@ public class registeredTournamentController
 
     @javafx.fxml.FXML
     public void showTournamentListBTN(ActionEvent actionEvent) {
-//       try{
-//           File registeredTournamentFile = new File("RegisteredTournament.bin");
-//
-//           FileInputStream fis=new FileInputStream(registeredTournamentFile);
-//           ObjectInputStream ois= new ObjectInputStream(fis);
-//           while(true){
-//               try{
-//                   RegisteredTournament rt= (RegisteredTournament) ois.readObject();
-//                   tournamentTable.getItems().add(rt);
-//
-//               } catch (EOFException eof) {
-//
-//                   break;
-//               }
-//           }
-//
-//       }catch (Exception e){
-//           //
-//       }
+        tournamentTable.getItems().clear();
        try{
-           File registerredTournamentFile =new File("Registered.bin");
-           FileInputStream fis= new FileInputStream(registerredTournamentFile);
-           ObjectInputStream ois = new ObjectInputStream(fis);
+           File registeredTournamentFile;
+           FileInputStream fis;
+           ObjectInputStream ois;
 
-           while (true){
 
+           registeredTournamentFile  = new File("RegisteredTournament.bin");
+
+            fis=new FileInputStream(registeredTournamentFile);
+            ois= new ObjectInputStream(fis);
+
+           while(true){
                try{
-                   RegisteredTournament RT =(RegisteredTournament) ois.readObject();
-                   tournamentTable.getItems().add(RT);
+                   RegisteredTournament rt= (RegisteredTournament)ois.readObject();
+                   tournamentTable.getItems().add(rt);
 
-               } catch (EOFException e) {
+               } catch (EOFException eof) {
+
                    break;
                }
            }
 
-       } catch (Exception e) {
-           throw new RuntimeException(e);
+       }catch (Exception e){
+           //
        }
+//
 
 
 
